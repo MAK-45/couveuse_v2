@@ -23,7 +23,7 @@ export const fiche = loop({
         for (const side of [-1,1]) for (let i = n - 1; i >= 0; i--) {
           const f = i/(n-1), q = a - 1.6*f + 0.65;
           const b = rise(side*Math.sin(q), -0.5, 0.65), k = s*(0.7 + 0.25*Math.cos(4*i + 1));
-          const x = (st.m.ax || 0) + side*s*(55 + 83*f), base = y + s*(5*Math.cos(i*2) + 2*Math.sin(q));
+          const x = (st.m.ax || 0) + side*s*(55 + 77*f), base = y + s*(5*Math.cos(i*2) + 2*Math.sin(q));
           const h = (19+30*k/s+14*f)*s*o.gardenHeight*(0.52+0.65*b);
           const bend = s*(side*6 + 5*Math.sin(2*a+i)), tip = x + bend;
           const path = u => [x + bend*u*u, base - h*u];
