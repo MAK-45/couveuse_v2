@@ -7,5 +7,14 @@ import { fiche as magic } from "./magic.js";
 import { fiche as walk } from "./walk.js";
 import { fiche as run } from "./run.js";
 
-export const LOOPS = [sleep, magic, walk, run];
+import { fiche as butterfly } from "./butterfly.js";
+import { fiche as mirror } from "./mirror.js";
+import { fiche as juggle } from "./juggle.js";
+import { fiche as garden } from "./garden.js";
+import { fiche as kite } from "./kite.js";
+import { fiche as shoal } from "./shoal.js";
+import { fiche as stars } from "./stars.js";
+import { fiche as island } from "./island.js";
+
+export const LOOPS = [sleep, magic, butterfly, mirror, juggle, garden, kite, shoal, stars, island, walk, run];
 export const { meta, drawBack, draw, total, gaitOf } = family(LOOPS);

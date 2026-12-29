@@ -10,6 +10,13 @@ La page s’ouvre sur **Vivre** : le blob vit, sans fin, et **ne saute jamais d�
 boutons ; il le fait **à son tour**, en partant de son repos et en y revenant. Chaque chose qu’il sait faire a sa **page de
 réglages** (la ⚙ de son bouton) : on y règle ses curseurs, on la voit en boucle, on l’exporte en GIF, planche PNG ou JSON.
 
+### Essayer les découvertes
+
+Dans **Vivre → Maintenant**, clique sur **Découvrir les 8 activités**. Le blob joue un tour de chacune,
+avec son entrée et sa sortie, en un peu plus de deux minutes aux réglages d’origine. Pour écourter la visite,
+clique sur **Terminer après cette activité**. Pour prolonger un jeu, choisis sa carte dans **En boucle**.
+Sa ⚙ permet par exemple de changer le nombre de perles ou les battements d’ailes du papillon.
+
 ## Comment ça tient (les idées à connaître)
 
 - **Le repos.** Quand on ne lui demande rien, il se repose : une boucle de 4 s pour le blob né (son « battement »), la boucle

@@ -1165,7 +1165,16 @@ function optsAs(tab, pick, hub) {
   } finally { S.anim = keep.anim; V = keep.V; SW = keep.SW; SH = keep.SH; B = keep.B; S.shared.bodyForm = keep.form; posShift = keep.shift; }
 }
 const lifeNow = () => (lifePaused ? lifeAt : lifeAt + ((performance.now() - lifeBase) / 1000) * (+V.speed || 1));
+// Offer one turn per discovery. Only request the next one as the current
+// activity exits, so another button can take over without a long queue.
+const discoveries = FAMILIES.loops.filter(f => f.discovery);
+let tour = [];
+function nextDiscovery() {
+  const f = tour.shift();
+  lifeAsk({ id: "loops:" + f.id, label: f.name, reps: 1 }, true);
+}
 function lifeStart() {
+  tour = [];
   LIFE = PFX.life.createLife({ D: Math.max(0.5, +S.blob.duration || 4), optsFor: optsAs, hub: S.life.hub, look: blobLook(), things: S.life.things, t0: 0 });
   lifeOpts = { light: V.light ?? 1, life: LIFE };
   lifeBase = performance.now(); lifeAt = 0; lifePaused = false; shown = -1; lifeLast = 0;
@@ -1188,7 +1197,8 @@ function lifeSync(t) {
   PFX.life.want(LIFE, { id: "look", look: blobLook(), label: "change de couleur" }, t);
   lifeSave();
 }
-function lifeAsk(req) {
+function lifeAsk(req, touring = false) {
+  if (!touring) tour = [];
   if (!LIFE) lifeStart();
   const before = lookSig(PFX.life.tailLook(LIFE));
   const r = PFX.life.want(LIFE, req, lifeNow());
@@ -1200,6 +1210,8 @@ function lifeStatus() {
   const el = $("lifeNow");
   if (!el || !LIFE) return;
   const t = lifeNow(), st = PFX.life.status(LIFE, t), h = st.hub;
+  const discover = $("lifeDiscover");
+  if (discover) discover.textContent = tour.length ? "Terminer après cette activité" : "Découvrir les " + discoveries.length + " activités";
   const doing = st.kind === "rest" ? "Il se repose." : `${st.label}${LIFE_KIND[st.kind] || ""}${st.loop ? " — jusqu’à ce que tu demandes autre chose" : ""}.`;
   const q = st.queue.filter((x, i) => !(x.kind === "loop" && st.queue[i - 1] && st.queue[i - 1].kind === "enter"));
   el.innerHTML = `<p><b>${doing}</b></p><p class="note">${FORM_NAMES[h.form]}.</p>`
@@ -1231,6 +1243,10 @@ function lifeTick(now) {
   if (!LIFE) lifeStart();
   const t = lifeNow(), fps = +V.fps || 30, i = Math.floor(t * fps + 1e-6);
   lifeSync(t);
+  if (tour.length && !lifePaused) {
+    const st = PFX.life.status(LIFE, t);
+    if (!st.queue.length && (st.kind === "exit" || st.kind === "rest")) nextDiscovery();
+  }
   if (i !== shown) {
     img.data.set(renderScene("life", lifeOpts, i / fps, bgValue()));
     ctx.putImageData(img, 0, 0);
@@ -1275,7 +1291,7 @@ function lifeControls() {
   controls.insertAdjacentHTML("beforeend", `<p class="note intro">Il <b>vit</b>, sans fin et sans jamais sauter d’image. Clique sur ce qu’il doit faire : il le fait à son tour, en partant de son repos et en y revenant, et prend de lui-même les étapes nécessaires. Les boucles durent jusqu’à ce que tu demandes autre chose. ⚙ ouvre les réglages d’une chose, avec son aperçu et son export en GIF.</p>`);
   {
     const [d, rows] = group({ title: "Maintenant", hint: "ce qu’il fait, ce qui suit" }, "life-now", true);
-    rows.insertAdjacentHTML("beforeend", `<div class="lifenow" id="lifeNow" aria-live="polite"></div><div class="inline"><button type="button" id="lifeStop">Arrêter la boucle</button><button type="button" id="lifeClear">Vider la file</button></div>`);
+    rows.insertAdjacentHTML("beforeend", `<button type="button" id="lifeDiscover">Découvrir les activités</button><div class="lifenow" id="lifeNow" aria-live="polite"></div><div class="inline"><button type="button" id="lifeStop">Arrêter la boucle</button><button type="button" id="lifeClear">Vider la file</button></div>`);
     controls.appendChild(d);
   }
   const fam = (title, hint, key, list, family, open, note) => {
@@ -1326,8 +1342,14 @@ function lifeControls() {
     rows.insertAdjacentHTML("beforeend", `<div class="row"><div class="inline"><button type="button" id="center">Centrer</button><button type="button" id="fit">Ajuster à la scène</button><label class="check"><input type="checkbox" id="in-guides">Repères</label></div></div>`);
     controls.appendChild(d);
   }
+  on("lifeDiscover", "onclick", () => {
+    if (tour.length) { tour = []; lifeStatus(); return; }
+    if (!LIFE) lifeStart();
+    tour = discoveries.filter(f => PFX.life.can(LIFE, { id: "loops:" + f.id }).ok);
+    if (tour.length) nextDiscovery();
+  });
   on("lifeStop", "onclick", () => lifeAsk({ id: "stop", label: "s’arrête" }));
-  on("lifeClear", "onclick", () => { if (LIFE) { const before = lookSig(PFX.life.tailLook(LIFE)); PFX.life.clearQueue(LIFE, lifeNow()); adoptLook(before); lifeSave(); lifeStatus(); say("File vidée : il finit ce qu’il fait."); } });
+  on("lifeClear", "onclick", () => { tour = []; if (LIFE) { const before = lookSig(PFX.life.tailLook(LIFE)); PFX.life.clearQueue(LIFE, lifeNow()); adoptLook(before); lifeSave(); lifeStatus(); say("File vidée : il finit ce qu’il fait."); } });
   lifeStatus();
 }
 

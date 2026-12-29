@@ -32,6 +32,11 @@ why) and `play`. Its host builds everything else:
   `bodyFront` / `bodyAmbient`, forms.js) moved by the animation's modifiers, the motes round it, then the animation's own
   drawing behind and in front (`st`: where its body, hands, head and feet are).
 
+The discovery tour in Vivre reads loop fiches with `discovery: true` in catalogue order. It schedules one turn
+(`reps: 1`) through the existing life engine, then requests the next during the exit. A manual request cancels
+the remaining tour. Individual cards still loop indefinitely. The drawings share `loops/_discovery.js` and
+stay local to the activity. They do not add persistent things to the scene.
+
 The **catalogue** is the list in `actions/index.js` and `loops/index.js`. The page reads it (Vivre's cards, the settings
 pages, their rows, units and defaults), the life reads it (`CATALOG`), the tests walk it. The clock and the objects are
 pages of their own that draw the creature through the same adapter.

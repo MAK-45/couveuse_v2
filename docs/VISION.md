@@ -65,6 +65,10 @@ JSON), avec « Revenir à la vie » pour revenir. Ces pages de réglages sont :
     repos.
 - **Boucles**, chacune avec son entrée depuis le repos et sa sortie vers le repos : **Sommeil**, **Magie**, **Marche** et
   **Course**. La marche et la course ont leurs premiers et leurs derniers pas.
+- **Les huit découvertes** se jouent aussi en boucle. Un papillon se pose sur sa tête, il reconnaît son reflet,
+  jongle, fait fleurir un jardin de givre, pilote un cerf-volant, nage parmi les poissons, dessine une baleine
+  dans les étoiles et fait grandir des îles flottantes. Les décors de ces jeux se dissipent à la sortie.
+  Les objets placés avec la rubrique Objets restent dans la scène.
 - **Heure** : il affiche une heure choisie ou celle de l’export, puis revient au repos.
 - **Objets** : la scène vivante, l’apparition et la disparition (halo, laser, cristaux, orbe ; dissolution, laser,
   implosion, éclats, avalé).

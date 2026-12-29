@@ -18,6 +18,7 @@ If the author hasn't chosen « une fois » or « en boucle » yet, ask first (sk
 4. Make it for every form: figures use their arms, effects come from `st.hands` / `st.head`, on its legs it stays on its
    floor (`dy: 0` when `o.form === "grounded"`).
 5. List it in `src/loops/index.js` (the order of the cards in Vivre). Nothing else to edit.
+   For an activity in the discovery tour, set `discovery: true` on its fiche. Check the tour and its stop button too.
 6. Look at it: `npm run render -- loops/<id>`, with `--opts '{"part":"enter"}'`, `'{"part":"exit"}'` and in each form.
 7. `npm run build && npm test` → « all seams exact » (its loop, entry and exit, at its defaults and extremes, in every
    form and in lives).

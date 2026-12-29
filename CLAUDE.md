@@ -70,6 +70,8 @@ To look at the page: Playwright and Chromium are installed (`require("playwright
     `_template.js`
   - `loops/`: `index.js` the catalogue, `_loop.js` their host (entry, loop, exit), `_gait.js` (walking and running),
     `sleep.js`, `magic.js`, `walk.js`, `run.js`, `_template.js`
+  - Discovery loops in `loops/`: butterfly, mirror, juggle, garden, kite, shoal, stars, island. Shared art in
+    `_discovery.js`. Vivre offers a one-turn tour of the fiches marked `discovery: true`.
   - `forms/forms.js`: page Transformation, and the form engine of every page (`FORMS`, `bodyBack` / `bodyFront`, gaits)
   - `blob/blob.js` Blob né (the blob at rest) · `clock/clock.js` Heure · `objects/objects.js` Objets ·
     `birth/birth.js` Naissance (not part of the life) · `life/life.js` Vivre (the life engine)
